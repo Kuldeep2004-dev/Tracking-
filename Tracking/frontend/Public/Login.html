@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FieldOps Manager — Sign In</title>
+  <link rel="stylesheet" href="Login.css" />
+</head>
+<body>
+  <div class="page-bg" role="img" aria-label="Subtle background gradient over dark theme"></div>
+
+  <main class="root" role="main">
+    <section class="login-wrap" aria-labelledby="loginTitle">
+      <div class="card" id="loginCard" role="region" aria-describedby="loginDesc">
+        <header class="brand">
+          <svg class="brand-logo" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect width="24" height="24" rx="5" fill="#1976d2"></rect>
+            <path d="M6 14h12V10H6z" fill="#0f172a"></path>
+          </svg>
+          <div class="brand-text">
+            <h1 id="loginTitle">FieldOps Manager</h1>
+            <p id="loginDesc" class="subtitle">Sign in to your account</p>
+          </div>
+        </header>
+
+        <form id="loginForm" class="login-form" novalidate aria-live="polite">
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-required="true" />
+            <div class="field-msg" id="emailMsg" aria-live="assertive"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" required aria-required="true" />
+              <button type="button" class="btn-icon" id="togglePassword" aria-label="Show password" title="Show password">👁️</button>
+            </div>
+            <div class="field-msg" id="passwordMsg" aria-live="assertive"></div>
+          </div>
+
+          <div class="form-actions-row">
+            <label class="checkbox-label">
+              <input id="remember" name="remember" type="checkbox" />
+              <span>Remember Me</span>
+            </label>
+
+            <a href="#" class="link subtle" id="forgotLink">Forgot Password?</a>
+          </div>
+
+          <div class="form-row">
+            <div class="msg" id="formMsg" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary" id="loginBtn">Login</button>
+          </div>
+
+          <div class="signup-row">
+            <span class="muted">Don't have an account?</span>
+            <a href="#" class="link accent">Sign up</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="company">© <span id="companyYear"></span> FieldOps Inc.</div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="#" class="footer-link">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="Login.js"></script>
+</body>
+</html>

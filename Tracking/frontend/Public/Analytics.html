@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Analytics Dashboard — FieldOps Manager</title>
+  <link rel="stylesheet" href="Analytics.css" />
+</head>
+<body>
+  <header class="page-top" role="banner" aria-label="Analytics header">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Analytics Dashboard</h1>
+        <p class="subtitle">Track performance and productivity across your teams</p>
+      </div>
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="#" aria-label="Go to Home">Home</a>
+          </li>
+          <li aria-current="page">Analytics</li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section class="grid" aria-live="polite">
+      <article class="card leaderboard" id="leaderboardCard" tabindex="0" aria-labelledby="leaderboardTitle">
+        <header class="card-header">
+          <h2 id="leaderboardTitle">Leaderboard</h2>
+          <div class="table-controls" aria-hidden="true">
+            <small class="muted">Click column headers to sort</small>
+          </div>
+        </header>
+
+        <div class="table-wrap" role="region" aria-label="Leaderboard table">
+          <table id="leaderboardTable" class="leaderboard-table" aria-describedby="leaderboardDesc">
+            <caption id="leaderboardDesc" class="sr-only">Leaderboard ranked by points</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col" class="sortable" data-sort="name" tabindex="0" aria-sort="none">Name <span class="sort-indicator">↕</span></th>
+                <th scope="col">Job Role</th>
+                <th scope="col" class="sortable" data-sort="points" tabindex="0" aria-sort="none">Points <span class="sort-indicator">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTbody">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <aside class="card tasks" id="tasksCard" tabindex="0" aria-labelledby="tasksTitle">
+        <header class="card-header">
+          <h2 id="tasksTitle">Task List by Job Role</h2>
+        </header>
+
+        <div id="tasksContainer" role="region" aria-label="Tasks grouped by job role">
+          <!-- populated by JS -->
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="company">© <span id="companyYear"></span> FieldOps Inc.</div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="Analytics.js"></script>
+</body>
+</html>

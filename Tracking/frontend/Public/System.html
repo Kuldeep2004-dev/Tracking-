@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Settings — FieldOps Manager</title>
+  <link rel="stylesheet" href="System.css" />
+</head>
+<body>
+  <header class="top" role="banner" aria-label="Settings header">
+    <div class="header-inner">
+      <div>
+        <h1 class="page-title">Settings</h1>
+        <p class="subtitle">Manage your account and application preferences</p>
+      </div>
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="#" aria-label="Go to Home">Home</a></li>
+          <li aria-current="page">Settings</li>
+        </ol>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section class="grid" aria-live="polite">
+      <!-- Profile Settings -->
+      <article class="card profile" id="profileCard" tabindex="0" aria-labelledby="profileTitle">
+        <h2 id="profileTitle">Profile Settings</h2>
+        <form id="profileForm" novalidate>
+          <div class="profile-top">
+            <div class="avatar-wrap">
+              <img id="avatarImg" src="" alt="User avatar" class="avatar-img" />
+              <button type="button" class="btn btn-ghost" id="changePhotoBtn">Change Photo</button>
+              <input type="file" id="photoInput" accept="image/*" class="sr-only" aria-hidden="true" />
+            </div>
+
+            <div class="profile-fields">
+              <label for="fullName">Full Name<span class="required" aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" type="text" required />
+
+              <label for="email">Email<span class="required" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" required />
+
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+1 555 555 5555" />
+
+              <label for="jobRole">Job Role<span class="required" aria-hidden="true">*</span></label>
+              <input id="jobRole" name="jobRole" type="text" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <div class="msg" id="profileMsg" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Account Security -->
+      <article class="card security" id="securityCard" tabindex="0" aria-labelledby="securityTitle">
+        <h2 id="securityTitle">Account Security</h2>
+        <form id="securityForm" novalidate>
+          <label for="currentPassword">Current Password<span class="required" aria-hidden="true">*</span></label>
+          <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required />
+
+          <label for="newPassword">New Password<span class="required" aria-hidden="true">*</span></label>
+          <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" required minlength="8" />
+
+          <label for="confirmPassword">Confirm Password<span class="required" aria-hidden="true">*</span></label>
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required minlength="8" />
+
+          <div class="twofa">
+            <div>
+              <label for="twoFactorToggle">Two-Factor Authentication</label>
+              <p class="muted">Protect your account with an extra verification step.</p>
+            </div>
+            <div class="toggle-wrap">
+              <label class="toggle" aria-label="Two factor authentication toggle">
+                <input id="twoFactorToggle" type="checkbox" />
+                <span class="slider" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <div class="msg" id="securityMsg" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary">Update Security Settings</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Notification Preferences -->
+      <article class="card notifications" id="notificationsCard" tabindex="0" aria-labelledby="notificationsTitle">
+        <h2 id="notificationsTitle">Notification Preferences</h2>
+
+        <form id="notificationsForm" novalidate>
+          <fieldset>
+            <legend class="sr-only">Email notifications</legend>
+            <div class="pref-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="emailTasks" />
+                <span class="checkmark" aria-hidden="true"></span>
+                Email — Tasks
+              </label>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="emailSos" />
+                <span class="checkmark" aria-hidden="true"></span>
+                Email — SOS Alerts
+              </label>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="emailGeofence" />
+                <span class="checkmark" aria-hidden="true"></span>
+                Email — Geofence Events
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="sr-only">SMS and in-app</legend>
+            <div class="pref-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="smsNotifications" />
+                <span class="checkmark" aria-hidden="true"></span>
+                SMS notifications
+              </label>
+
+              <label class="checkbox-label">
+                <input type="checkbox" id="inAppNotifications" />
+                <span class="checkmark" aria-hidden="true"></span>
+                In‑app notifications
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <div class="msg" id="notificationsMsg" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary">Save Notification Preferences</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- System Settings (Admin only; disabled for non-admins) -->
+      <article class="card system" id="systemCard" tabindex="0" aria-labelledby="systemTitle">
+        <h2 id="systemTitle">System Settings</h2>
+
+        <form id="systemForm" novalidate>
+          <div id="adminNotice" class="admin-notice sr-only" role="status"></div>
+
+          <label for="timezone">Timezone</label>
+          <select id="timezone" name="timezone">
+            <option value="">Select timezone</option>
+            <option value="UTC">UTC</option>
+            <option value="America/New_York">America / New_York</option>
+            <option value="Europe/London">Europe / London</option>
+            <option value="Asia/Kolkata">Asia / Kolkata</option>
+          </select>
+
+          <label for="datetimeFormat">Date / Time Format</label>
+          <select id="datetimeFormat" name="datetimeFormat">
+            <option value="24">24-hour (YYYY-MM-DD HH:mm)</option>
+            <option value="12">12-hour (MM/DD/YYYY h:mm A)</option>
+          </select>
+
+          <label for="mapProvider">Default Map Provider</label>
+          <select id="mapProvider" name="mapProvider">
+            <option value="mappls">Mappls</option>
+            <option value="mock">Mock</option>
+          </select>
+
+          <div class="form-actions">
+            <div class="msg" id="systemMsg" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary" id="systemSaveBtn">Save System Settings</button>
+          </div>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="company">© <span id="companyYear"></span> FieldOps Inc.</div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="#" class="footer-link">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="System.js"></script>
+</body>
+</html>
